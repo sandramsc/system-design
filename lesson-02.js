@@ -1,4 +1,4 @@
-'use strict';
+"use strict";
 
 // Lesson 2: Asynchronous JavaScript and the Event Loop.
 // Standalone programs and observations go in this file as code and comments.
@@ -16,12 +16,12 @@ setTimeout(() => console.log("intermission"), 500);
 console.log("lights down");
 
 // Your prediction:
-// 1.
-// 2.
-// 3.
-// 4.
-// 5.
-// 6.
+// 1. doors open // Y
+// 2. encore // N main act
+// 3. soundcheck // N lights down
+// 4. main act // N soundcheck
+// 5. intermission // Y
+// 6. lights down // encore
 
 // ===== Provided program (task step 4): trace the call stack =====
 // Trace this as a written call stack diagram in comments, listing every push
@@ -29,10 +29,14 @@ console.log("lights down");
 // confirm the stack trace in the console matches your diagram, innermost
 // first. Keep it commented out while you work on step 2.
 
-// function prepare(artist) {
-//   return "Now playing " + format(artist);
-// }
-// function format(artist) {
-//   return artist.name.toUpperCase();
-// }
-// console.log(prepare({ name: "Asake" }));
+function prepare(artist) {
+  return "Now playing " + format(artist);
+}
+function format(artist) {
+  return artist.name.toUpperCase();
+}
+console.log(prepare({ name: "Asake" }));
+
+// 4. the console.log() call needs a value, so prepare() is pushed. prepare() needs a value, so format() is pushed. format() returns and pops. prepare() returns and pops. The log is printed.
+// 3. It might have been the Client side (task and microtask queues) that occupied the execution model
+// 5.

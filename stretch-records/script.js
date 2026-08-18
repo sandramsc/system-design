@@ -100,3 +100,29 @@ form.addEventListener("submit", (event) => {
 fetch("artists.json")
   .then((response) => response.json())
   .then((artists) => renderCards(artists));
+
+const loading = document.querySelector("#loading");
+const cards = document.querySelector("#artist-cards");
+
+cards.style.display = "none";
+
+setTimeout(() => {
+  loading.style.display = "none";
+  cards.style.display = "block";
+}, 2000);
+
+// countdown
+let count = 10;
+const countdown = document.querySelector("#countdown");
+
+const timer = setInterval(() => {
+  console.log(count);
+
+  countdown.textContent = count;
+
+  if (count === 0) {
+    clearInterval(timer);
+    return;
+  }
+  count--;
+}, 1000);
