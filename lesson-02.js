@@ -16,12 +16,12 @@ setTimeout(() => console.log("intermission"), 500);
 console.log("lights down");
 
 // Your prediction:
-// 1. doors open /Right
-// 2. main act /Right
-// 3. lights down /Right
-// 4. soundcheck /Right
-// 5. intermission /Right
-// 6. encore /Right
+// 1. doors open /Right / Synchronous code runs before any timer
+// 2. main act /Right / Synchronous code runs before any timer
+// 3. lights down /Right / Synchronous code runs before any timer
+// 4. soundcheck /Right / The 0ms counter waits until the call stack is empty before executing
+// 5. intermission /Right / The 500ms counter runs before the 1000ms
+// 6. encore /Right / The 1000ms counter runs after the 500ms ie last
 
 // task step 3
 // The blocking loop occupies the call stack, while it is running, the browser cannot process other JavaScript, ie timer callbacks, user events or DOM updates until the while loop finishes
