@@ -1,4 +1,4 @@
-'use strict';
+"use strict";
 
 // Lesson 2: Asynchronous JavaScript and the Event Loop.
 // Standalone programs and observations go in this file as code and comments.
@@ -16,12 +16,23 @@ setTimeout(() => console.log("intermission"), 500);
 console.log("lights down");
 
 // Your prediction:
-// 1.
-// 2.
-// 3.
-// 4.
-// 5.
-// 6.
+// 1. doors open /Right
+// 2. main act /Right
+// 3. lights down /Right
+// 4. soundcheck /Right
+// 5. intermission /Right
+// 6. encore /Right
+
+// step 3
+
+document.querySelector("#block-btn").addEventListener("click", () => {
+  console.log("block started");
+  const until = Date.now() + 5000;
+  while (Date.now() < until) {
+    // spin for five seconds
+  }
+  console.log("done");
+});
 
 // ===== Provided program (task step 4): trace the call stack =====
 // Trace this as a written call stack diagram in comments, listing every push

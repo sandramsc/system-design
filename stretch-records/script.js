@@ -1,46 +1,7 @@
 "use strict";
-<<<<<<< HEAD
-
-// The roster, exactly where the JavaScript course's finale left it: an array
-// of artist objects at the top of the file, and one repeatable rule that
-// renders it. In this course the data moves out of this file, step by step.
-const artists = [
-  {
-    name: "Pinkfong",
-    genre: "Children's music",
-    total: "11:31",
-    photo: "images/pinkfong.jpeg",
-  },
-  {
-    name: "Adriano Celentano",
-    genre: "Italian pop",
-    total: "20:52",
-    photo: "images/adriano-celentano.jpg",
-  },
-  {
-    name: "Asake",
-    genre: "Afrobeats",
-    total: "14:08",
-    photo: "images/asake.jpg",
-  },
-  {
-    name: "Miyagi and Andy Panda",
-    genre: "Hip-hop",
-    total: "16:21",
-    photo: "images/miyagi-and-andy-panda.jpg",
-  },
-  {
-    name: "Johnny Cash",
-    genre: "Country",
-    total: "15:40",
-    photo: "images/johnny-cash.jpg",
-  },
-];
-=======
 fetch("artists.json")
   .then((response) => response.json())
   .then((artists) => renderCards(artists));
->>>>>>> bd98ebf (Fix: Moved artist array to JSON and deleted the existing array from script.json)
 
 const cardArea = document.querySelector(".cards");
 
@@ -102,10 +63,3 @@ form.addEventListener("submit", (event) => {
     genreInput.value = "";
   }
 });
-<<<<<<< HEAD
-
-fetch("artists.json")
-  .then((response) => response.json())
-  .then((artists) => renderCards(artists));
-=======
->>>>>>> bd98ebf (Fix: Moved artist array to JSON and deleted the existing array from script.json)
