@@ -1,4 +1,5 @@
 "use strict";
+<<<<<<< HEAD
 
 // The roster, exactly where the JavaScript course's finale left it: an array
 // of artist objects at the top of the file, and one repeatable rule that
@@ -35,6 +36,11 @@ const artists = [
     photo: "images/johnny-cash.jpg",
   },
 ];
+=======
+fetch("artists.json")
+  .then((response) => response.json())
+  .then((artists) => renderCards(artists));
+>>>>>>> bd98ebf (Fix: Moved artist array to JSON and deleted the existing array from script.json)
 
 const cardArea = document.querySelector(".cards");
 
@@ -96,7 +102,10 @@ form.addEventListener("submit", (event) => {
     genreInput.value = "";
   }
 });
+<<<<<<< HEAD
 
 fetch("artists.json")
   .then((response) => response.json())
   .then((artists) => renderCards(artists));
+=======
+>>>>>>> bd98ebf (Fix: Moved artist array to JSON and deleted the existing array from script.json)

@@ -5,14 +5,22 @@
 // as code and comments. The site work happens in the stretch-records folder.
 //
 // Step 4: how many requests did the single page load make? List three by name.
-// 10 requests , index.html and style.css
+// Page load made 11 requests
+// Requests: johnny-cash.jpg, pinkfong.jpeg, script.js
 
-// Step 6: which files changed when you added the sixth artist, which did not, and why is that separation the point?
-// The files that changed was the artist.json, The files that did not change were the index.html, script.js and every file under stretch-records directory, the comma in the artist.jsaon is
-// the separion point as its what is used in json to separate cardss ie items
+// Step 6: which files changed when you added the sixth artist, which did not,
+// and why is that separation the point?
+// The file that changes was the artists.json
+// The files that did not change were the index.html, and script.js
+// This separation is the point because script.js and index.html contain the code and is separate from the file that contains the artists data. What this means is that new artists can be added to the array without the JavaScript that renders the data
 
 // Step 7: paste the console error the broken artists.json produced.
-// Uncaught (in promise) SyntaxError: Expected ',' or ']' after array element in JSON at position 633 (line 32 column 3)
+// Uncaught (in promise) SyntaxError: Unexpected token ',', ..."g"
+//  },
+//  ,
+//  {
+//    "... is not valid JSON
+// Error fixed, cards return
 
 // Step 8: build one artist object, JSON.stringify() it, log the text,
 // JSON.parse() it back, and log one property of the result.

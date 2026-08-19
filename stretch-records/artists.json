@@ -24,15 +24,9 @@
     "photo": "images/miyagi-and-andy-panda.jpg"
   },
   {
-    "name": "Johnny Cash",
-    "genre": "Country",
+    "name": "Tele Tubbz",
+    "genre": "Nikolodean Pop",
     "total": "15:40",
     "photo": "images/johnny-cash.jpg"
-  },
-  {
-    "name": "Yello Telly Tubbi",
-    "genre": "Cartoon Network Pop",
-    "total": "15:40",
-    "photo": "images/yello-telly-tubbi.jpg"
   }
 ]
