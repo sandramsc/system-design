@@ -32,4 +32,7 @@ holding the merged state:
 
 Remove this clone's connection to the original repository, publish it to
 your own GitHub account, and add your reviewer, as described in the course.
+<<<<<<< HEAD
 # system-design
+=======
+>>>>>>> bd98ebf (Fix: Moved artist array to JSON and deleted the existing array from script.json)
