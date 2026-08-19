@@ -1,7 +1,4 @@
 "use strict";
-fetch("artists.json")
-  .then((response) => response.json())
-  .then((artists) => renderCards(artists));
 
 const cardArea = document.querySelector(".cards");
 
@@ -35,8 +32,6 @@ function renderCards(list) {
   }
 }
 
-renderCards(artists);
-
 // Shuffle: pick a random artist and feature them.
 const shuffleButton = document.querySelector(".shuffle");
 
@@ -63,3 +58,40 @@ form.addEventListener("submit", (event) => {
     genreInput.value = "";
   }
 });
+
+//slow data source
+
+fetch("artists.json")
+  .then((response) => response.json())
+  .then((artists) => {
+    setTimeout(() => {
+      renderCards(artists);
+      loading.style.display = "none";
+    }, 2000);
+  });
+// step 3
+
+document.querySelector("#block-btn").addEventListener("click", () => {
+  console.log("block started");
+  const until = Date.now() + 5000;
+  while (Date.now() < until) {
+    // spin for five seconds
+  }
+  console.log("done");
+});
+
+// countdown
+let count = 10;
+const countdown = document.querySelector("#countdown");
+
+const timer = setInterval(() => {
+  console.log(count);
+
+  countdown.textContent = count;
+
+  if (count === 0) {
+    clearInterval(timer);
+    return;
+  }
+  count--;
+}, 1000);
