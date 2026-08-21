@@ -60,17 +60,103 @@ form.addEventListener("submit", (event) => {
 });
 
 //slow data source
+// step 3 exercise 2
 
+const statusBox = document.querySelector("#loading");
+statusBox.textContent = "Loading artists...";
+/*
 fetch("artists.json")
   .then((response) => response.json())
   .then((artists) => {
     setTimeout(() => {
       renderCards(artists);
-      loading.style.display = "none";
+      statusBox.style.display = "none";
     }, 2000);
-  });
-// step 3
+  })
+  .catch((error) => {
+    statusBox.textContent = "Could not load artists";
+    console.log("Load failed this time..", error.message);
+  })
+  .finally(() => (statusBox.textContent = ""));
+  */
+// step 5 exercise 3
+class MissingDataError extends Error {
+  constructor(field) {
+    super("Required data is missing " + field);
+    this.name = "MissingDataError";
+  }
+}
 
+function checkArtist(artist) {
+  if (!artist.name) throw new MissingDataError("name");
+}
+
+// step 4 exercise 3
+
+async function loadArtists() {
+  const response = await fetch("artists.json");
+  return response.json();
+}
+
+async function showArtists() {
+  try {
+    const artists = await loadArtists();
+
+    for (const artist of artists) {
+      checkArtist(artist);
+    }
+    renderCards(artists);
+  } catch (error) {
+    /* catch (error) {
+    //statusBox.textContent = "Could not load artists";
+    //console.log("Load failed this time..", error.message);
+    statusBox.textContent = error.message;
+    console.log(error.message);
+  } finally {
+    statusBox.textContent = "";
+  } */
+
+    // step 6 exercise 3
+    throw new Error(
+      "Artist home page failed while loading artist data. " + error.message,
+    );
+  }
+}
+
+showArtists();
+
+/*
+try {
+  checkArtist({ name: "XZ", genre: "Hip-hop" });
+  console.log("Artist is valid");
+} catch (error) {
+  console.error(error);
+}*/
+
+// step 7 exercise 3
+const promise1 = new Promise((resolve) => setTimeout(resolve, 1000, "one"));
+const promise2 = new Promise((resolve, reject) =>
+  setTimeout(reject, 3000, "label failed"),
+);
+const promise3 = new Promise((resolve) => setTimeout(resolve, 7000, "three"));
+
+// if one promise fails all three fail ie everyone must succeed
+Promise.all([promise1, promise2, promise3])
+  .then((val) => {
+    console.log(val);
+  })
+  .catch((error) => {
+    console.log("Promise.all failed:", error);
+  });
+
+// info about all promises nom matter passed or failed
+Promise.allSettled([promise1, promise2, promise3]).then((results) => {
+  results.forEach((results) => {
+    console.log(results);
+  });
+});
+
+// step 3 exercise 2
 document.querySelector("#block-btn").addEventListener("click", () => {
   console.log("block started");
   const until = Date.now() + 5000;
