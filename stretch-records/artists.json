@@ -1,0 +1,52 @@
+{
+  "artists": [
+    {
+      "name": "Pinkfong",
+      "genre": "Children's music",
+      "total": "11:31",
+      "photo": "images/pinkfong.jpeg",
+      "id": "rAxCKpznALE"
+    },
+    {
+      "name": "Adriano Celentano",
+      "genre": "Italian pop",
+      "total": "20:52",
+      "photo": "images/adriano-celentano.jpg",
+      "id": "628tHACtXaQ"
+    },
+    {
+      "name": "Asake",
+      "genre": "Afrobeats",
+      "total": "14:08",
+      "photo": "images/asake.jpg",
+      "id": "JPpW6tmUBsk"
+    },
+    {
+      "name": "Miyagi and Andy Panda",
+      "genre": "Hip-hop",
+      "total": "16:21",
+      "photo": "images/miyagi-and-andy-panda.jpg",
+      "id": "FbW3n1R8K7s"
+    },
+    {
+      "name": "Johnny Cash",
+      "genre": "Country",
+      "total": "15:40",
+      "photo": "images/johnny-cash.jpg",
+      "id": "a8SqPr_nv_Y"
+    },
+    {
+      "name": "Yello Telly Tubbi",
+      "genre": "Cartoon Network Pop",
+      "total": "15:40",
+      "photo": "images/yello-telly-tubbi.jpg",
+      "id": "GQ3aHwRYuVU"
+    },
+    {
+      "name": "Test POST",
+      "genre": "Synthware",
+      "id": "YU7RgEh1Iew"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
