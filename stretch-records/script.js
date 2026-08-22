@@ -44,10 +44,13 @@ shuffleButton.addEventListener("click", () => {
 
 // The suggestion form: an empty submission does nothing, because an empty
 // string is falsy.
+
+// part of step 6 exercise 4
 const form = document.querySelector(".signup");
 const nameInput = document.querySelector("#artist-name");
 const genreInput = document.querySelector("#artist-genre");
 
+/*
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = nameInput.value;
@@ -57,6 +60,25 @@ form.addEventListener("submit", (event) => {
     nameInput.value = "";
     genreInput.value = "";
   }
+});
+*/
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  console.log("name input:", nameInput);
+  console.log("name value:", nameInput.value);
+  console.log("genre input:", genreInput);
+  console.log("genre value:", genreInput.value);
+  const newArtist = { name: nameInput.value, genre: genreInput.value };
+
+  const options = {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(newArtist),
+  };
+  console.log(options);
+  console.log(newArtist);
+  const response = await fetch("http://localhost:3000/artists", options);
+  console.log(response.status);
 });
 
 //slow data source
@@ -88,17 +110,76 @@ class MissingDataError extends Error {
 }
 
 function checkArtist(artist) {
+  // commented to test step 6  exercise 4
+  /*
   if (!artist.name) throw new MissingDataError("name");
+  */
 }
 
 // step 4 exercise 3
-
 async function loadArtists() {
-  const response = await fetch("artists.json");
+  const response = await fetch("http://localhost:3000/artists");
+  // step 4 exercise 5
+  if (!response.ok) {
+    throw new Error(`Failed to fetch artist json array: ${response.status}`);
+  }
+  // step 3 exercise 4
+  /*
+  console.log(response);
+  console.log(response.ok);
+  console.log(response.status);
+  console.log(response.headers.get("Content-Type"));
+   */
+  // step 4 exercise 4
+  /*
+  console.log("Promise fulfilled:", response);
+  console.log(response.ok);
+  */
   return response.json();
 }
 
+// step 7 exercise 4
+async function loadLabel() {
+  const response = await fetch("http://localhost:3001/label");
+  // step 4 exercise 5
+  if (!response.ok) {
+    throw new Error(`Failed to fetch label json array: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+// step 7 exercise 4
+
+async function showPage() {
+  try {
+    console.log("Starting both artists and label request");
+    const [artists, label] = await Promise.all([loadArtists(), loadLabel()]);
+
+    for (const artist of artists) {
+      checkArtist(artist);
+    }
+    renderCards(artists);
+    console.log("Label:", label);
+  } catch (error) {
+    console.log("Load failed...", error.message);
+  } finally {
+    statusBox.textContent = "";
+  }
+
+  // step 6 exercise 3
+  /*
+  throw new Error(
+    "Artist home page failed while loading artist data. " + error.message,
+  );
+  */
+}
+
+showPage();
+
+//----
 async function showArtists() {
+  loading.textContent = "Loading artists..";
   try {
     const artists = await loadArtists();
 
@@ -107,20 +188,20 @@ async function showArtists() {
     }
     renderCards(artists);
   } catch (error) {
-    /* catch (error) {
-    //statusBox.textContent = "Could not load artists";
-    //console.log("Load failed this time..", error.message);
-    statusBox.textContent = error.message;
+    statusBox.textContent = "Could not load artists";
+    console.log("Load failed this time..", error.message);
+    //statusBox.textContent = error.message;
     console.log(error.message);
   } finally {
     statusBox.textContent = "";
-  } */
-
-    // step 6 exercise 3
-    throw new Error(
-      "Artist home page failed while loading artist data. " + error.message,
-    );
   }
+
+  // step 6 exercise 3
+  /*
+  throw new Error(
+    "Artist home page failed while loading artist data. " + error.message,
+  );
+  */
 }
 
 showArtists();
